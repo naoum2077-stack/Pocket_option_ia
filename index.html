@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MiniMax Trading AI - Smart Trading System</title>
+    <script src="https://cdn.plot.ly/plotly-2.32.0.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="header">
+        <h1>🤖 Gemini Trading AI</h1>
+        <p>Professional Smart Trading System for Advanced Technical Analysis</p>
+    </div>
+
+    <div class="main-container">
+        <div class="api-settings">
+            <h3>🔑 Twelve Data API Settings</h3>
+            <div style="display: flex; gap: 10px; align-items: center;">
+                <input type="password" id="apiKeyInput" placeholder="Enter your API Key" 
+                       value="c121e35625d744839f22b4ba875c47ef" style="flex: 1; padding: 10px; border-radius: 8px; border: none; background: rgba(255,255,255,0.1); color: white;">
+                <button class="btn" id="saveApiKeyBtn">Save API Key</button>
+                <button class="btn" id="testApiBtn">Test Connection</button>
+            </div>
+            <div id="apiStatus"></div>
+        </div>
+
+        <div class="controls-panel">
+            <div class="control-group">
+                <div class="control-item">
+                    <label>Symbol/Pair:</label>
+                    <select id="symbolSelect">
+                        <optgroup label="Currencies">
+                            <option value="EUR/USD">EUR/USD OTC</option>
+                            <option value="AUD/CAD">AUD/CAD OTC</option>
+                            <option value="AUD/CHF">AUD/CHF OTC</option>
+                            <option value="AUD/JPY">AUD/JPY OTC</option>
+                            <option value="AUD/NZD">AUD/NZD OTC</option>
+                            <option value="AUD/USD">AUD/USD OTC</option>
+                            <option value="CAD/CHF">CAD/CHF OTC</option>
+                            <option value="CAD/JPY">CAD/JPY OTC</option>
+                            <option value="CHF/JPY">CHF/JPY OTC</option>
+                            <option value="EUR/CHF">EUR/CHF OTC</option>
+                            <option value="EUR/GBP">EUR/GBP OTC</option>
+                            <option value="EUR/JPY">EUR/JPY OTC</option>
+                            <option value="EUR/NZD">EUR/NZD OTC</option>
+                            <option value="GBP/AUD">GBP/AUD OTC</option>
+                            <option value="GBP/JPY">GBP/JPY OTC</option>
+                            <option value="GBP/USD">GBP/USD OTC</option>
+                            <option value="NZD/JPY">NZD/JPY OTC</option>
+                            <option value="NZD/USD">NZD/USD OTC</option>
+                            <option value="USD/CAD">USD/CAD OTC</option>
+                            <option value="USD/CHF">USD/CHF OTC</option>
+                            <option value="USD/JPY">USD/JPY OTC</option>
+                            <option value="USD/RUB">USD/RUB OTC</option>
+                            <option value="USD/CLP">USD/CLP OTC</option>
+                            <option value="USD/MYR">USD/MYR OTC</option>
+                            <option value="USD/THB">USD/THB OTC</option>
+                            <option value="USD/VND">USD/VND OTC</option>
+                            <option value="USD/PKR">USD/PKR OTC</option>
+                            <option value="USD/COP">USD/COP OTC</option>
+                            <option value="USD/EGP">USD/EGP OTC</option>
+                            <option value="USD/PHP">USD/PHP OTC</option>
+                            <option value="USD/MXN">USD/MXN OTC</option>
+                            <option value="USD/DZD">USD/DZD OTC</option>
+                            <option value="USD/ARS">USD/ARS OTC</option>
+                            <option value="USD/IDR">USD/IDR OTC</option>
+                            <option value="USD/BRL">USD/BRL OTC</option>
+                            <option value="USD/BDT">USD/BDT OTC</option>
+                            <option value="KES/USD">KES/USD OTC</option>
+                            <option value="ZAR/USD">ZAR/USD OTC</option>
+                            <option value="UAH/USD">UAH/USD OTC</option>
+                            <option value="USD/TRY">USD/TRY OTC</option>
+                            <option value="EUR/TRY">EUR/TRY OTC</option>
+                            <option value="EUR/RUB">EUR/RUB OTC</option>
+                            <option value="EUR/HUF">EUR/HUF OTC</option>
+                            <option value="USD/INR">USD/INR OTC</option>
+                            <option value="GBP/NZD">GBP/NZD OTC</option>
+                            <option value="NZD/CAD">NZD/CAD OTC</option>
+                            <option value="NZD/CHF">NZD/CHF OTC</option>
+                        </optgroup>
+                        <optgroup label="Cryptocurrencies">
+                            <option value="BTC/USD">Bitcoin OTC</option>
+                            <option value="ETH/USD">Ethereum OTC</option>
+                            <option value="ADA/USD">Cardano OTC</option>
+                            <option value="AVAX/USD">Avalanche OTC</option>
+                            <option value="SOL/USD">Solana OTC</option>
+                            <option value="DOT/USD">Polkadot OTC</option>
+                            <option value="DOGE/USD">Dogecoin OTC</option>
+                            <option value="BNB/USD">BNB (Binance Coin) OTC</option>
+                            <option value="TON/USD">Toncoin OTC</option>
+                            <option value="LINK/USD">Chainlink OTC</option>
+                            <option value="TRX/USD">TRON OTC</option>
+                            <option value="LTC/USD">Litecoin OTC</option>
+                        </optgroup>
+                        <optgroup label="Commodities">
+                            <option value="XAU/USD">Gold OTC</option>
+                            <option value="BRENT">Brent Oil OTC</option>
+                            <option value="WTI">WTI Crude Oil OTC</option>
+                            <option value="XAG/USD">Silver OTC</option>
+                            <option value="NATGAS">Natural Gas OTC</option>
+                            <option value="XPT/USD">Platinum spot OTC</option>
+                            <option value="XPD/USD">Palladium spot OTC</option>
+                        </optgroup>
+                        <optgroup label="Stocks">
+                            <option value="AAPL">Apple OTC</option>
+                            <option value="MCD">McDonald’s OTC</option>
+                            <option value="META">Facebook (Meta) OTC</option>
+                            <option value="TSLA">Tesla OTC</option>
+                            <option value="BA">Boeing Company OTC</option>
+                            <option value="AXP">American Express OTC</option>
+                            <option value="AMZN">Amazon OTC</option>
+                            <option value="C">Citigroup Inc OTC</option>
+                            <option value="FDX">FedEx OTC</option>
+                            <option value="V">VISA OTC</option>
+                            <option value="CSCO">Cisco OTC</option>
+                            <option value="XOM">ExxonMobil OTC</option>
+                            <option value="BABA">Alibaba OTC</option>
+                            <option value="NFLX">Netflix OTC</option>
+                            <option value="PFE">Pfizer Inc OTC</option>
+                            <option value="JNJ">Johnson & Johnson OTC</option>
+                            <option value="AMD">Advanced Micro Devices (AMD) OTC</option>
+                            <option value="PLTR">Palantir Technologies OTC</option>
+                            <option value="MARA">Marathon Digital Holdings OTC</option>
+                            <option value="GME">GameStop Corp OTC</option>
+                        </optgroup>
+                    </select>
+                </div>
+                <div class="control-item">
+                    <label>Timeframe:</label>
+                    <select id="timeframeSelect">
+                        <option value="1min">1 Minute (Scalping)</option>
+                        <option value="5min">5 Minutes (Precise Analysis)</option>
+                        <option value="15min">15 Minutes</option>
+                        <option value="30min">30 Minutes</option>
+                        <option value="45min">45 Minutes</option>
+                        <option value="1h">1 Hour</option>
+                    </select>
+                </div>
+            </div>
+            <div style="text-align: center;">
+                <button class="btn" id="analyzeBtn">🔍 Advanced Analysis</button>
+                <button class="btn" id="clearBtn">🗑️ Clear Chart</button>
+                <button class="btn" id="refreshBtn">🔄 Refresh Data</button>
+            </div>
+        </div>
+
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>Analyzing and searching for trading opportunities...</p>
+        </div>
+
+        <div id="errorMessage" class="error-message"></div>
+        <div id="successMessage" class="success-message"></div>
+
+        <!-- Recommendation Panel moved above the chart -->
+        <div class="analysis-panel">
+            <div id="recommendation" class="recommendation">
+                <h2>Ready for Analysis</h2>
+                <p>Select a symbol and timeframe, then click "Advanced Analysis"</p>
+            </div>
+
+            <div class="indicators-grid" id="indicatorsGrid">
+                <!-- Indicators will be populated here -->
+            </div>
+        </div>
+
+        <!-- Chart moved below the recommendation -->
+        <div class="chart-container">
+            <div id="chart" class="chart"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
